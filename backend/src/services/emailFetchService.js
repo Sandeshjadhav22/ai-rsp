@@ -1,4 +1,4 @@
-// src/services/emailFetchService.js
+
 import dotenv from 'dotenv';
 dotenv.config();
 
@@ -14,10 +14,10 @@ if (!user || !pass) {
   console.warn('⚠️ GMAIL_USER or GMAIL_APP_PASSWORD not set. IMAP will fail.');
 }
 
-// helper to extract RFP id from subject like "RFP #<id> – Title..."
+
 function extractRfpIdFromSubject(subject) {
   if (!subject) return null;
-  const match = subject.match(/RFP\s+#([a-f0-9]{24})/i); // 24-char Mongo ObjectId
+  const match = subject.match(/RFP\s+#([a-f0-9]{24})/i);
   return match ? match[1] : null;
 }
 
@@ -38,10 +38,10 @@ export async function fetchAndParseEmails() {
   try {
     await client.connect();
 
-    // select INBOX
+  
     const lock = await client.getMailboxLock('INBOX');
     try {
-      // search for unseen messages
+     
       const unseen = await client.search({ seen: false });
       console.log('Unseen messages:', unseen.length);
 
@@ -59,12 +59,12 @@ export async function fetchAndParseEmails() {
         console.log('Processing email:', { subject, fromAddress, rfpId });
 
         if (!rfpId) {
-          // can't match – mark seen and skip
+          
           await client.messageFlagsAdd(seq, ['\\Seen']);
           continue;
         }
 
-        // find vendor by email
+       
         const vendor = await Vendor.findOne({ email: fromAddress });
         if (!vendor) {
           console.warn('No vendor found for email:', fromAddress);
@@ -72,12 +72,12 @@ export async function fetchAndParseEmails() {
           continue;
         }
 
-        // get plain text body
-        // simple approach: use msg.source and strip headers
+       
+       
         const rawSource = msg.source.toString();
         const body = rawSource.split('\r\n\r\n').slice(1).join('\r\n\r\n');
 
-        // parse with AI
+    
         const parsed = await parseProposalEmail({
           emailText: body,
           rfpId
@@ -97,7 +97,7 @@ export async function fetchAndParseEmails() {
 
         createdProposals.push(proposal);
 
-        // mark this email as seen so we don't process again
+      
         await client.messageFlagsAdd(seq, ['\\Seen']);
       }
     } finally {

@@ -1,4 +1,4 @@
-// src/routes/healthRoutes.js
+
 import { Router } from 'express';
 
 const router = Router();

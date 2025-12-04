@@ -1,4 +1,4 @@
-// src/services/aiRfpService.js
+
 import dotenv from 'dotenv';
 dotenv.config();
 
@@ -12,7 +12,7 @@ if (!apiKey) {
 
 const ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
 
-// you can also use: "gemini-2.0-flash" or "gemini-1.5-flash"
+
 const MODEL_NAME = 'gemini-2.5-flash';
 
 export async function generateRfpFromText(text) {
@@ -48,15 +48,15 @@ User text:
 """${text}"""
 `;
 
-    // 👇 with @google/genai you can just pass the prompt string
+    
     const response = await ai.models.generateContent({
         model: MODEL_NAME,
         contents: prompt
     });
 
-    // 👇 THIS is the correct way to get text
-    const raw = response.text; // no `.response`, no `.text()`
-    // console.log('Gemini raw:', raw);
+   
+    const raw = response.text; 
+
 
     let parsed;
     try {

@@ -1,4 +1,3 @@
-// src/services/aiRecommendationService.js
 import dotenv from 'dotenv';
 dotenv.config();
 
@@ -22,7 +21,7 @@ export async function getRecommendationForRfp(rfpId) {
     throw new Error('No proposals found for this RFP');
   }
 
-  // attach vendor info
+
   const vendorIds = proposals.map(p => p.vendorId);
   const vendors = await Vendor.find({ _id: { $in: vendorIds } }).lean();
   const vendorMap = Object.fromEntries(vendors.map(v => [v._id.toString(), v]));

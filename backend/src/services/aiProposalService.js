@@ -1,4 +1,3 @@
-// src/services/aiProposalService.js
 import dotenv from 'dotenv';
 dotenv.config();
 

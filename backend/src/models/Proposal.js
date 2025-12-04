@@ -1,4 +1,3 @@
-// src/models/Proposal.js
 import mongoose from 'mongoose';
 
 const { Schema, model, Types } = mongoose;
@@ -7,7 +6,7 @@ const proposalSchema = new Schema(
   {
     rfpId: { type: Types.ObjectId, ref: 'Rfp', required: true },
     vendorId: { type: Types.ObjectId, ref: 'Vendor', required: true },
-    emailId: { type: String }, // optional: message-id from email
+    emailId: { type: String }, 
     totalPrice: { type: Number },
     currency: { type: String },
     deliveryDays: { type: Number },

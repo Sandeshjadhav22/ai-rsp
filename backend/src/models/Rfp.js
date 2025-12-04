@@ -1,4 +1,3 @@
-// src/models/Rfp.js
 import mongoose from 'mongoose';
 
 const { Schema, model } = mongoose;
@@ -15,7 +14,7 @@ const itemSchema = new Schema(
 const rfpSchema = new Schema(
   {
     title: { type: String, required: true },
-    description: { type: String }, // original free text / summary
+    description: { type: String }, 
     budget: { type: Number },
     deliveryTimelineDays: { type: Number },
     items: [itemSchema],

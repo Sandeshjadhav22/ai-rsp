@@ -8,7 +8,6 @@ export async function connectDB() {
 
   try {
     await mongoose.connect(uri, {
-      // you can pass options if needed
     });
     console.log('✅ Connected to MongoDB');
   } catch (err) {

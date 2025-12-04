@@ -1,14 +1,8 @@
-// src/routes/emailRoutes.js
 import { Router } from 'express';
 import { fetchAndParseEmails } from '../services/emailFetchService.js';
 
 const router = Router();
 
-/**
- * POST /api/emails/fetch-latest
- * Manually triggers fetching unread emails, parsing them,
- * and creating Proposal records.
- */
 router.post('/fetch-latest', async (req, res) => {
   try {
     const proposals = await fetchAndParseEmails();

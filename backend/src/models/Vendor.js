@@ -1,4 +1,3 @@
-// src/models/Vendor.js
 import mongoose from 'mongoose';
 
 const { Schema, model } = mongoose;

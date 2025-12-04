@@ -1,4 +1,4 @@
-// src/app.js
+
 import express from 'express';
 import cors from 'cors';
 
@@ -20,5 +20,14 @@ app.use('/api/rfps', rfpRoutes);
 app.use('/api/vendors', vendorRoutes);
 app.use('/api/proposals', proposalRoutes);
 app.use('/api/emails', emailRoutes);
+
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error(err);
+  const status = err.status || 500;
+  res.status(status).json({
+    message: err.message || 'Internal server error',
+  });
+});
 
 export default app;
