@@ -6,6 +6,23 @@ AI-powered system to create, send, receive, and evaluate Requests for Proposal (
 ---
 
 
+
+# Deployment (AWS EC2) 🚀
+
+This project is fully deployed on an AWS EC2 Ubuntu server with both:
+- Backend (Node.js + Express + MongoDB) running on PM2
+- Frontend (Next.js) running on PM2
+
+
+## 🖥️ Live Deployment Environment
+
+- Backend: http://3.111.57.159:4000/api/health
+- Frontend: http:/3.111.57.159:3000
+
+
+---
+
+
 ## Features
 
 - Generate structured RFPs from plain English
